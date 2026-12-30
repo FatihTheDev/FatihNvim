@@ -13,7 +13,7 @@ return {
     opt.confirm = true -- raise a dialog asking if you wish to save the current file(s)
     opt.copyindent = true -- copy the previous indentation on autoindenting
     opt.cursorline = true -- highlight the text line of the cursor
-    opt.diffopt = vim.list_extend(vim.opt.diffopt:get(), { "algorithm:histogram", "linematch:60" }) -- enable linematch diff algorithm
+    opt.diffopt = vim.list_extend(vim.split(vim.o.diffopt, ","), { "algorithm:histogram", "linematch:60" }) -- enable linematch diff algorithm
     opt.expandtab = true -- enable the use of space in tab
     opt.fillchars = {
       eob = " ",
@@ -58,6 +58,6 @@ return {
     g.markdown_recommended_style = 0
 
     if not vim.t.bufs then vim.t.bufs = vim.api.nvim_list_bufs() end -- initialize buffer list
-    opts.options = { opt = opt, g = g, t = { bufs = vim.t.bufs } }
+    opts.options = { opt = opt, g = g }
   end,
 }

@@ -6,6 +6,28 @@
 ---@type LazySpec
 return {
   "AstroNvim/astrocore",
+  config = function(_, opts)
+    -- Guard against upstream AstroNvim option values that Neovim 0.13 rejects
+    if opts.options then
+      opts.options.t = nil -- `vim.t` is not a valid vim option scope
+      local diffopt = opts.options.opt and opts.options.opt.diffopt
+      if type(diffopt) == "table" then
+        local flags = {}
+        for _, v in ipairs(diffopt) do flags[#flags + 1] = v end
+        for k, v in pairs(diffopt) do
+          if type(k) == "string" then
+            if v == true then
+              flags[#flags + 1] = k
+            elseif v ~= false then
+              flags[#flags + 1] = k .. ":" .. tostring(v)
+            end
+          end
+        end
+        opts.options.opt.diffopt = flags
+      end
+    end
+    require("astrocore").setup(opts)
+  end,
   ---@type AstroCoreOpts
   opts = {
     -- Configure core features of AstroNvim
